@@ -1,4 +1,4 @@
-# MovieThing358
+--## Basic information for connecting to the database ##--
 Some stuff about the database file
 Download it, then access it with a python shell. 
 To access it, paste the following lines:
@@ -13,6 +13,8 @@ cur.executescript("""
 <Put_your_SQL_queries_here>;
 <Put_your_SQL_queries_here>;
 """)
+
+--## Reference of a few useful commands ##--
 
 Take a look at this if you're unfamiliar with SQL. https://www.w3schools.com/sql/sql_syntax.asp
 If you're not sure what's wrong with the syntax of your query, just toss it into AI, it's very good at that. If you don't want to make an account or anything, Duck.ai is free online AI access run by duckduckgo.
