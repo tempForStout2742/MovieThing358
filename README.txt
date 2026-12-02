@@ -3,7 +3,7 @@ Some stuff about the database file
 Download it, then access it with a python shell. 
 To access it, paste the following lines:
 import sqlite3
-connection = sqlite3.connect("<Filepath>") #Replace <Filepath> with the file path for the db file (e.g., C:\Users\User1\Downloads\movieTest.db)
+connection = sqlite3.connect("<Filepath>") #Replace <Filepath> with the file path for the db file (e.g., C:\\Users\\User1\\Downloads\\movieTest.db). Be sure to double the backslashes so they aren't interpreted as an escape character.
 cur = connection.cursor()
 
 To execute queries, use this:
