@@ -13,6 +13,7 @@ cur.executescript("""
 <Put_your_SQL_queries_here>;
 <Put_your_SQL_queries_here>;
 """)
+Then use cur.fethall() to display the output
 
 --## Reference of a few useful commands ##--
 
