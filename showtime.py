@@ -24,19 +24,20 @@ def addShowtime(dbpath):
 
     conn.commit()
     conn.close()
-    quit()
+    return
 
-def showShowtimes(dbpath):
-    conn = sqlite3.connect(dbpath)
-    cursor = conn.cursor()
+# This function is no longer necessary because we now have the viewData function
+# def showShowtimes(dbpath):
+#     conn = sqlite3.connect(dbpath)
+#     cursor = conn.cursor()
     
-    cursor.execute("""
-        SELECT showingID, movieID, screenID, ticketsleft, showTime
-        FROM showings
-    """)
+#     cursor.execute("""
+#         SELECT showingID, movieID, screenID, ticketsleft, showTime
+#         FROM showings
+#     """)
 
-    for row in cursor.fetchall():
-        print(row)
-    conn.close()
-    quit()
+#     for row in cursor.fetchall():
+#         print(row)
+#     conn.close()
+#     return
 

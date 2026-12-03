@@ -13,23 +13,29 @@ class TicketPriceManager:
 
     def __init__(self, db_name="tickets.db"):
         self.conn = sqlite3.connect(db_name)
-        self.create_table()
 
-    def create_table(self):
-        """Create the table and seed default prices (only if missing)."""
-        with self.conn:
-            self.conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS ticket_prices (
-                    category TEXT PRIMARY KEY,
-                    price REAL NOT NULL
-                )
-                """
-            )
-            self.conn.executemany(
-                "INSERT OR IGNORE INTO ticket_prices (category, price) VALUES (?, ?)",
-                self.DEFAULT_PRICES.items(),
-            )
+
+        # Do not run this, it will mess up the databse
+        # We already have a fully formatted database, this makes a whole new table for something we already have
+        # This also doesn't interact with the existing table, which is what it needs to do
+        #  
+        # self.create_table()
+
+    # def create_table(self):
+    #     """Create the table and seed default prices (only if missing)."""
+    #     with self.conn:
+    #         self.conn.execute(
+    #             """
+    #             CREATE TABLE IF NOT EXISTS ticket_prices (
+    #                 category TEXT PRIMARY KEY,
+    #                 price REAL NOT NULL
+    #             )
+    #             """
+    #         )
+    #         self.conn.executemany(
+    #             "INSERT OR IGNORE INTO ticket_prices (category, price) VALUES (?, ?)",
+    #             self.DEFAULT_PRICES.items(),
+    #         )
 
     def display_menu(self):
         print("\n===== SET TICKET PRICES =====")

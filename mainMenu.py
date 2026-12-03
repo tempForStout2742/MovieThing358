@@ -33,9 +33,7 @@ def openMainMenu(dbpath):
             quit("Exiting")
         elif choice == "2":
             addShowtime(dbpath)
-            con.commit()
-            con.close()
-            quit()
+            return
         elif choice == "3":
             print('Function will be added soon')
             quit("Exiting")
@@ -50,13 +48,12 @@ def openMainMenu(dbpath):
             print('Function not added yet')
             quit("Exiting")
         elif choice == "6":
-            openMainMenu(dbpath)
-
+            print('Function not added yet')
+            quit("Exiting")
     elif choice == "4":
         print("Exiting program")
         quit()
     else:
         print("Invalid option.")
-    con.close()
 
 openMainMenu(dbPath)

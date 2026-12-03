@@ -13,41 +13,42 @@ cur.executescript("""
 <Put_your_SQL_queries_here>;
 <Put_your_SQL_queries_here>;
 """)
-Then use cur.fethall() to display the output
+Then use cur.fetchall() to display the output
 
 --## Current full schema ##--
-CREATE TABLE movies (
+movies	CREATE TABLE movies (
     movieID INTEGER PRIMARY KEY AUTOINCREMENT,
     title VARCHAR(255) NOT NULL,
     runtime INTEGER NOT NULL
 )
-CREATE TABLE sqlite_sequence(name,seq)
-CREATE TABLE screens (
+screens	CREATE TABLE screens (
     screenID INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(255) NOT NULL,
     seats INTEGER NOT NULL
 )
-CREATE TABLE users (
-    userID INTEGER PRIMARY KEY AUTOINCREMENT,
-    username VARCHAR(20) NOT NULL,
-    password VARCHAR(255) NOT NULL
-)
-CREATE TABLE showings (
+showings	CREATE TABLE showings (
     showingID INTEGER PRIMARY KEY AUTOINCREMENT,
     movieID INTEGER REFERENCES movies(movieID),
     screenID INTEGER REFERENCES screens(screenID),
-    ticketsleft INTEGER
-, time VARCHAR(255))
-CREATE TABLE tickets (
+    ticketsleft INTEGER, 
+    time VARCHAR(255))
+tickets	CREATE TABLE tickets (
     ticketID INTEGER PRIMARY KEY AUTOINCREMENT,
     showingID INTEGER REFERENCES showings(showingID),
     userID INTEGER REFERENCES users(userID),
-    quantity INTEGER
-, cost int, typeID INTEGER REFERENCES ticketypes(typeID))
-CREATE TABLE ticketypes(
+    quantity INTEGER,
+    cost int, typeID INTEGER REFERENCES ticketypes(typeID))
+ticketypes	CREATE TABLE ticketypes(
 typeID integer PRIMARY KEY autoincrement,
 typeName varchar(255) NOT NULL,
 price integer
+)
+users   CREATE TABLE "users" (
+	"userID"	INTEGER UNIQUE,
+	"username"	VARCHAR(20) NOT NULL UNIQUE,
+	"password"	VARCHAR(255) NOT NULL,
+	"isadmin"	BOOLEAN DEFAULT 0,
+	PRIMARY KEY("userID" AUTOINCREMENT)
 )
 
 --## Reference of a few useful commands ##--
