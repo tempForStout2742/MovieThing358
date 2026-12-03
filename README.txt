@@ -15,6 +15,41 @@ cur.executescript("""
 """)
 Then use cur.fethall() to display the output
 
+--## Current full schema ##--
+CREATE TABLE movies (
+    movieID INTEGER PRIMARY KEY AUTOINCREMENT,
+    title VARCHAR(255) NOT NULL,
+    runtime INTEGER NOT NULL
+)
+CREATE TABLE sqlite_sequence(name,seq)
+CREATE TABLE screens (
+    screenID INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    seats INTEGER NOT NULL
+)
+CREATE TABLE users (
+    userID INTEGER PRIMARY KEY AUTOINCREMENT,
+    username VARCHAR(20) NOT NULL,
+    password VARCHAR(255) NOT NULL
+)
+CREATE TABLE showings (
+    showingID INTEGER PRIMARY KEY AUTOINCREMENT,
+    movieID INTEGER REFERENCES movies(movieID),
+    screenID INTEGER REFERENCES screens(screenID),
+    ticketsleft INTEGER
+, time VARCHAR(255))
+CREATE TABLE tickets (
+    ticketID INTEGER PRIMARY KEY AUTOINCREMENT,
+    showingID INTEGER REFERENCES showings(showingID),
+    userID INTEGER REFERENCES users(userID),
+    quantity INTEGER
+, cost int, typeID INTEGER REFERENCES ticketypes(typeID))
+CREATE TABLE ticketypes(
+typeID integer PRIMARY KEY autoincrement,
+typeName varchar(255) NOT NULL,
+price integer
+)
+
 --## Reference of a few useful commands ##--
 
 Take a look at this if you're unfamiliar with SQL. https://www.w3schools.com/sql/sql_syntax.asp
