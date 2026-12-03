@@ -1,6 +1,8 @@
 import sqlite3
-def addShowtime():
-    conn = sqlite3.connect("movieTest.db")
+path = "theaterMgmt.db"
+
+def addShowtime(dbpath):
+    conn = sqlite3.connect(dbpath)
     cursor = conn.cursor()
 
     count = int(input("How many showtimes are you adding? "))
@@ -13,7 +15,7 @@ def addShowtime():
 
         cursor.execute(
              """
-            INSERT INTO showings (movieID, screenID, ticketsleft, showTime)
+            INSERT INTO showings (movieID, screenID, ticketsleft, time)
             VALUES (?, ?, ?, ?)
              """,
              (movieId, screenNum, ticketsLeft, showTime)
@@ -21,13 +23,11 @@ def addShowtime():
         print(f"Added {showTime} Showtime for movie ID {movieId} on screen {screenNum}.")
 
     conn.commit()
-
     conn.close()
+    quit()
 
-addShowtime()
-
-def showShowtimes():
-    conn = sqlite3.connect("movieTest.db")
+def showShowtimes(dbpath):
+    conn = sqlite3.connect(dbpath)
     cursor = conn.cursor()
     
     cursor.execute("""
@@ -38,5 +38,5 @@ def showShowtimes():
     for row in cursor.fetchall():
         print(row)
     conn.close()
-showShowtimes()
+    quit()
 

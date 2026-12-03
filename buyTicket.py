@@ -1,24 +1,8 @@
+from importlib.resources import path
 import sqlite3
-con = sqlite3.connect("<Filepath>")
-cur = con.cursor()
-
-def viewAll():
-    tables = (
-        ("movies", "Movies"),
-        ("showings", "Showings"),
-        ("tickets", "Tickets"),
-        ("ticketypes", "Ticket Types"),
-        ("users", "Users"),
-        ("screens", "Screens"),
-    )
-
-    for table, title in tables:
-        cur.execute(f"SELECT * FROM {table}")
-        print(f"{title}:")
-        for row in cur.fetchall():
-            print(row)
-
-def buytickets():
+def buytickets(dbPath):
+    con = sqlite3.connect(dbPath)
+    cur = con.cursor()
     cur.execute("SELECT movieID, title FROM movies")
     movies = cur.fetchall()
     print("Available movies")
@@ -63,22 +47,3 @@ def buytickets():
     )
     con.commit()
     print("Tickets booked.")
-
-print("Choose a function:")
-print("1. Buy Ticket")
-print("2. View All")
-choice = input("Select an option: ").strip()
-
-if choice == "1":
-    buytickets()
-    con.commit()
-    con.close()
-    quit()
-elif choice == "2":
-    viewAll()
-    con.commit()
-    con.close()
-    quit()
-else:
-    print("Invalid option.")
-con.close()
