@@ -4,6 +4,7 @@ from buyTicket import *
 from ticketprice import *
 from viewData import *
 
+dbPath = "theaterMgmt.db"
 def openMainMenu(dbpath):
     print("Choose a function:")
     print("1. Buy Ticket")
@@ -58,4 +59,4 @@ def openMainMenu(dbpath):
         print("Invalid option.")
     con.close()
 
-openMainMenu("theaterMgmt.db")
+openMainMenu(dbPath)
