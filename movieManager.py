@@ -1,6 +1,5 @@
 import sqlite3
-con = sqlite3.connect("C:\\Users\\fullera1722\\Downloads\\movieTest.db")
-cur = con.cursor()
+
 #adjustable list of current movies playing
 #name, showtimes?
 
@@ -13,7 +12,9 @@ cur = con.cursor()
 
 
 
-def addMovie():
+def addMovie(dbPath):
+    con = sqlite3.connect(dbPath)
+    cur = con.cursor()
     print('Enter movie title: ')
     #User input here title, save it to variable 'title'
     ti = input()
@@ -24,12 +25,6 @@ def addMovie():
     print(rt)
     cur.execute("INSERT INTO movies (title, runtime) VALUES (?,?)", (ti,rt))
     print("Inserted movie titled: ",ti," with runtime of",rt," minutes")
-
-def printList():
-    cur.execute("SELECT * FROM movies")
-    cur.fetchall()
-    
-addMovie()
-printList()
-cur.close()
-con.close()
+    con.commit()
+    con.close()
+    return
