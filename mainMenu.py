@@ -24,7 +24,7 @@ def openMainMenu(dbpath):
         openMainMenu(dbpath)
     elif choice == "3":
         print("Admin login required.")
-        if adminCheck(dbpath) == True:
+        if adminCheck(dbpath) > 0:
             adminMenu(dbpath)
     elif choice == "4":
         print("Exiting program")
