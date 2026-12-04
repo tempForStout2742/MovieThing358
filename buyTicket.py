@@ -1,6 +1,7 @@
 from importlib.resources import path
 import sqlite3
 from addUser import addNormalUser
+from authGate import normalAuth
 def buytickets(dbPath):
     con = sqlite3.connect(dbPath)
     cur = con.cursor()
@@ -49,16 +50,11 @@ def buytickets(dbPath):
         print(f"{i}. {type_name} - ${price}")
     type_id = ticket_types[int(input("Select a ticket type: ")) - 1][0]
 
-    username = input("Username: ").strip()
-    cur.execute("SELECT userID FROM users WHERE username = ?", (username,))
-    row = cur.fetchone()
-    if row is None:
-        doNew = input(f"User {username} not found. Create new user? (y/n): ").strip().lower()
-        if doNew == 'y':
-            user_id = addNormalUser(dbPath, username, "")
-            print(f"User {username} not found, created new user with username {username}.")
+    hasAcc = input("Do you already have an account? (y/n): ").strip().lower()
+    if hasAcc == 'y':
+        user_id = normalAuth(dbPath)
     else:
-        user_id = row[0]
+        user_id = addNormalUser(dbPath)
 
     cur.execute(
         "INSERT INTO tickets (showingID, userID, typeID, quantity) VALUES (?, ?, ?, ?)",

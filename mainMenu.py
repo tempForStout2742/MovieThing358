@@ -25,43 +25,44 @@ def openMainMenu(dbpath):
     elif choice == "3":
         print("Admin login required.")
         if adminCheck(dbpath) == True:
-            print("Admin options:")
-            print("1. Add movie")
-            print("2. Add showtimes")
-            print("3. Manage ticket types")
-            print("4. View raw database data")
-            print("5. Add admin user")
-            print("6. Back to top menu")
-            choice = input("Select an option: ").strip()
-            if choice == "1":
-                addMovie(dbpath)
-                openMainMenu(dbpath)
-            elif choice == "2":
-                addShowtime(dbpath)
-                openMainMenu(dbpath)
-            elif choice == "3":
-                setTicketPrices(dbpath)
-                openMainMenu(dbpath)
-            elif choice == "4":
-                choice = input('Choose which to view:\n1. View data from one table\n2. View all table data\n')
-                if choice == '1':
-                    viewTable(dbpath)
-                elif choice == '2':
-                    viewAll(dbpath)
-                openMainMenu(dbpath)
-            elif choice == "5":
-                addAdminUser(dbpath)
-                openMainMenu(dbpath)
-            elif choice == "6":
-                openMainMenu(dbpath)
-            else:
-                print("Invalid option.")
-                openMainMenu(dbpath)
+            adminMenu(dbpath)
     elif choice == "4":
         print("Exiting program")
         quit()
     else:
         print("Invalid option.")
         openMainMenu(dbpath)
-
+def adminMenu(dbpath):
+    print("Admin options:")
+    print("1. Add movie")
+    print("2. Add showtimes")
+    print("3. Manage ticket types")
+    print("4. View raw database data")
+    print("5. Add admin user")
+    print("6. Back to main menu")
+    choice = input("Select an option: ").strip()
+    if choice == "1":
+        addMovie(dbpath)
+        openMainMenu(dbpath)
+    elif choice == "2":
+        addShowtime(dbpath)
+        openMainMenu(dbpath)
+    elif choice == "3":
+        setTicketPrices(dbpath)
+        openMainMenu(dbpath)
+    elif choice == "4":
+        choice = input('Choose which to view:\n1. View data from one table\n2. View all table data\n')
+        if choice == '1':
+            viewTable(dbpath)
+        elif choice == '2':
+            viewAll(dbpath)
+        openMainMenu(dbpath)
+    elif choice == "5":
+        addAdminUser(dbpath)
+        openMainMenu(dbpath)
+    elif choice == "6":
+        openMainMenu(dbpath)
+    else:
+        print("Invalid option.")
+        adminMenu(dbpath)
 openMainMenu(dbPath)
