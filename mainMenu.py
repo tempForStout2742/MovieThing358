@@ -9,7 +9,7 @@ from authGate import *
 
 dbPath = "theaterMgmt.db"
 def openMainMenu(dbpath):
-    print("Choose a function:")
+    print("Movie theater main menu \nChoose a function:")
     print("1. Buy Ticket")
     print("2. View My Tickets")
     print("3. Admin Interface")
