@@ -1,5 +1,6 @@
 from importlib.resources import path
 import sqlite3
+from addUser import addUser 
 def buytickets(dbPath):
     con = sqlite3.connect(dbPath)
     cur = con.cursor()
@@ -52,9 +53,10 @@ def buytickets(dbPath):
     cur.execute("SELECT userID FROM users WHERE username = ?", (username,))
     row = cur.fetchone()
     if row is None:
-        cur.execute("INSERT INTO users (username, password) VALUES (?, ?)", (username, ""))
-        user_id = cur.lastrowid
-        print(f"User {username} not found, created new user with username {username}.")
+        doNew = input(f"User {username} not found. Create new user? (y/n): ").strip().lower()
+        if doNew == 'y':
+            user_id = addUser(dbPath, username, "")
+            print(f"User {username} not found, created new user with username {username}.")
     else:
         user_id = row[0]
 
