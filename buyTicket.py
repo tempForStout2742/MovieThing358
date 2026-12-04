@@ -20,7 +20,15 @@ def buytickets(dbPath):
     print("Showtimes")
     for i, (showing_id, time, screen_name, seats) in enumerate(showings, start=1):
         print(f"{i}. {time} - {screen_name} (capacity: {seats} seats)")
-    selected_showing = showings[int(input("Select a showtime: ")) - 1]
+    while True:
+        try:
+            selection = int(input("Select a showtime: "))
+            if 1 <= selection <= len(showings):
+                break
+            print(f"Enter a number between 1 and {len(showings)}.")
+        except ValueError:
+            print("Enter a valid integer.")
+    selected_showing = showings[selection - 1]
     showing_id = selected_showing[0]
     seats = selected_showing[3]
 

@@ -18,13 +18,13 @@ def addMovie(dbPath):
     print('Enter movie title: ')
     #User input here title, save it to variable 'title'
     ti = input()
-    print(ti)
+    # print(ti)
     print('Please enter runtime in minutes:')
     #User inputs runtime in minutes, set to var runtime
     rt = input()
-    print(rt)
+    # print(rt)
     cur.execute("INSERT INTO movies (title, runtime) VALUES (?,?)", (ti,rt))
-    print("Inserted movie titled: ",ti," with runtime of",rt," minutes")
+    print(f"Inserted movie titled: \"{ti}\" with runtime of {rt} minutes")
     con.commit()
     con.close()
     return

@@ -8,10 +8,23 @@ def addShowtime(dbpath):
     count = int(input("How many showtimes are you adding? "))
 
     for i in range(count):
-        movieId = int(input("Enter the movie ID: "))
-        screenNum = int(input("Enter the screen number: "))
+        cursor.execute("SELECT movieID, title FROM movies")
+        movies = cursor.fetchall()
+        print("Available movies")
+        for option, (movie_id, title) in enumerate(movies, start=1):
+            print(f"{option}. {title}")
+        movieId = movies[int(input("Select a movie: ")) - 1][0]
+
+        cursor.execute("SELECT screenID, name, seats FROM screens")
+        screens = cursor.fetchall()
+        print("Available screens")
+        for option, (screen_id, name, seats) in enumerate(screens, start=1):
+            print(f"{option}. {name} (capacity: {seats} seats)")
+        selectedScreen = screens[int(input("Select a screen: ")) - 1]
+        screenNum = selectedScreen[0]
+        ticketsLeft = selectedScreen[2]
+
         showTime = input("Enter the showtime: ")
-        ticketsLeft = int(input("Enter the number of tickets available: "))
 
         cursor.execute(
              """

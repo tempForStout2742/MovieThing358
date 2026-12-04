@@ -1,4 +1,5 @@
 import sqlite3
+from movieManager import *
 from showtime import *
 from buyTicket import *
 from ticketprice import *
@@ -29,7 +30,7 @@ def openMainMenu(dbpath):
         print("6. Back to top menu")
         choice = input("Select an option: ").strip()
         if choice == "1":
-            print('Function not added yet')
+            addMovie(dbpath)
             openMainMenu(dbpath)
         elif choice == "2":
             addShowtime(dbpath)
