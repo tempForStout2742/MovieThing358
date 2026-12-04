@@ -23,7 +23,7 @@ def openMainMenu(dbpath):
         viewMyTickets(dbpath)
         openMainMenu(dbpath)
     elif choice == "3":
-        print("Admin login required.")
+        print("Admin login required")
         if adminCheck(dbpath) == True:
             adminMenu(dbpath)
         else:
