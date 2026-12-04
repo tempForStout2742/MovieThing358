@@ -15,7 +15,9 @@ def viewAll(dbPath):
 
     for table, title in tables:
         cur.execute(f"SELECT * FROM {table}")
+        names = [description[0] for description in cur.description]
         print(f"{title}:")
+        print(names)
         for row in cur.fetchall():
             print(row)
     return

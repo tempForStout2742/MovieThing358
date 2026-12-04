@@ -55,10 +55,13 @@ def buytickets(dbPath):
         user_id = normalAuth(dbPath)
     else:
         user_id = addNormalUser(dbPath)
-
-    cur.execute(
-        "INSERT INTO tickets (showingID, userID, typeID, quantity) VALUES (?, ?, ?, ?)",
-        (showing_id, user_id, type_id, quantity),
-    )
-    con.commit()
-    print("Tickets booked.")
+    if user_id is not False:
+        cur.execute(
+            "INSERT INTO tickets (showingID, userID, typeID, quantity) VALUES (?, ?, ?, ?)",
+            (showing_id, user_id, type_id, quantity),
+        )
+        print(f"Tickets booked successfully")
+        con.commit()
+    else:
+        print("Login failed. No ticket booked")
+    
