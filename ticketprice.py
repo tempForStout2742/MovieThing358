@@ -1,111 +1,95 @@
 import sqlite3
 
 
-class TicketPriceManager:
+def setTicketPrices(dbPath):
+    """Menu to view, add, and edit rows in the ticketypes table."""
+    connection = sqlite3.connect(dbPath)
+    cur = connection.cursor()
 
-    DEFAULT_PRICES = {
-        "Student": 8.00,
-        "Other Adjustable": 10.00,
-        "Senior": 7.00,
-        "Adult": 12.00,
-        "Child": 6.00,
-    }
+    def showTypes():
+        cur.execute("SELECT typeID, typeName, price FROM ticketypes ORDER BY typeID;")
+        rows = cur.fetchall()
+        print("\n===== CURRENT TICKET TYPES =====")
+        if not rows:
+            print("No ticket types yet.")
+        for typeID, typeName, price in rows:
+            print(f"{typeID}. {typeName}: ${price}")
+        return rows
 
-    def __init__(self, db_name="tickets.db"):
-        self.conn = sqlite3.connect(db_name)
-
-
-        # Do not run this, it will mess up the databse
-        # We already have a fully formatted database, this makes a whole new table for something we already have
-        # This also doesn't interact with the existing table, which is what it needs to do
-        #  
-        # self.create_table()
-
-    # def create_table(self):
-    #     """Create the table and seed default prices (only if missing)."""
-    #     with self.conn:
-    #         self.conn.execute(
-    #             """
-    #             CREATE TABLE IF NOT EXISTS ticket_prices (
-    #                 category TEXT PRIMARY KEY,
-    #                 price REAL NOT NULL
-    #             )
-    #             """
-    #         )
-    #         self.conn.executemany(
-    #             "INSERT OR IGNORE INTO ticket_prices (category, price) VALUES (?, ?)",
-    #             self.DEFAULT_PRICES.items(),
-    #         )
-
-    def display_menu(self):
-        print("\n===== SET TICKET PRICES =====")
-        print("0. Set Ticket Prices")
-        print("1. Student Price")
-        print("2. Other Adjustable Price")
-        print("3. Price for Senior Ticket")
-        print("4. Price for Adult Ticket")
-        print("5. Price for Child Ticket")
-        print("6. Display All Ticket Prices")
-        print("7. Exit")
-
-    def set_ticket_price(self, category):
+    def askPrice(prompt):
         while True:
             try:
-                new_price = float(input(f"Enter new price for {category}: $"))
-
-                if new_price < 0:
+                price = float(input(prompt))
+                if price < 0:
                     print("Price cannot be negative. Try again.")
-                else:
-                    # Save to the database
-                    with self.conn:
-                        self.conn.execute(
-                            "UPDATE ticket_prices SET price = ? WHERE category = ?",
-                            (new_price, category),
-                        )
-                    print(f"{category} ticket price updated to ${new_price:.2f}")
-                    break
-
+                    continue
+                return int(price) if price == int(price) else price
             except ValueError:
                 print("Invalid input. Please enter a valid number.")
 
-    def display_prices(self):
-        print("\n===== CURRENT TICKET PRICES =====")
-        # Read from the database
-        rows = self.conn.execute(
-            "SELECT category, price FROM ticket_prices"
-        ).fetchall()
-
-        for category, price in rows:
-            print(f"{category} Ticket: ${price:.2f}")
-
-    def run(self):
-        options = {
-            "1": "Student",
-            "2": "Other Adjustable",
-            "3": "Senior",
-            "4": "Adult",
-            "5": "Child",
-        }
-
+    def askTypeID():
+        rows = showTypes()
+        validIDs = [row[0] for row in rows]
+        if not validIDs:
+            return None
         while True:
-            self.display_menu()
+            try:
+                typeID = int(input("Enter the ticket type number: "))
+                if typeID in validIDs:
+                    return typeID
+                print("No ticket type with that number.")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+
+    try:
+        while True:
+            print("\n===== SET TICKET PRICES =====")
+            print("1. Display All Ticket Types")
+            print("2. Change a Ticket Price")
+            print("3. Add a New Ticket Type")
+            print("4. Rename a Ticket Type")
+            print("5. Exit")
             choice = input("\nSelect an option: ").strip()
 
-            if choice == "0":
-                print("Set Ticket Prices selected.")
-                print("Choose a ticket category.")
-            elif choice in options:
-                self.set_ticket_price(options[choice])
-            elif choice == "6":
-                self.display_prices()
-            elif choice == "7":
-                print("Thank you! Exiting the program.")
-                self.conn.close()
+            if choice == "1":
+                showTypes()
+
+            elif choice == "2":
+                typeID = askTypeID()
+                if typeID is not None:
+                    price = askPrice("Enter new price: $")
+                    cur.execute("UPDATE ticketypes SET price = ? WHERE typeID = ?;",
+                                (price, typeID))
+                    connection.commit()
+                    print("Ticket price updated.")
+
+            elif choice == "3":
+                typeName = input("Enter the new ticket type name: ").strip()
+                if not typeName:
+                    print("Name cannot be empty.")
+                else:
+                    price = askPrice("Enter the price: $")
+                    cur.execute("INSERT INTO ticketypes (typeName, price) VALUES (?, ?);",
+                                (typeName, price))
+                    connection.commit()
+                    print(f"{typeName} added.")
+
+            elif choice == "4":
+                typeID = askTypeID()
+                if typeID is not None:
+                    typeName = input("Enter the new name: ").strip()
+                    if not typeName:
+                        print("Name cannot be empty.")
+                    else:
+                        cur.execute("UPDATE ticketypes SET typeName = ? WHERE typeID = ?;",
+                                    (typeName, typeID))
+                        connection.commit()
+                        print("Ticket type renamed.")
+
+            elif choice == "5":
                 break
+
             else:
                 print("Invalid selection. Please try again.")
-
-
-if __name__ == "__main__":
-    manager = TicketPriceManager()
-    manager.run()
+    finally:
+        connection.close()
