@@ -1,6 +1,6 @@
 from importlib.resources import path
 import sqlite3
-from addUser import addUser 
+from addUser import addNormalUser
 def buytickets(dbPath):
     con = sqlite3.connect(dbPath)
     cur = con.cursor()
@@ -55,7 +55,7 @@ def buytickets(dbPath):
     if row is None:
         doNew = input(f"User {username} not found. Create new user? (y/n): ").strip().lower()
         if doNew == 'y':
-            user_id = addUser(dbPath, username, "")
+            user_id = addNormalUser(dbPath, username, "")
             print(f"User {username} not found, created new user with username {username}.")
     else:
         user_id = row[0]
