@@ -23,9 +23,12 @@ def openMainMenu(dbpath):
         viewMyTickets(dbpath)
         openMainMenu(dbpath)
     elif choice == "3":
-        print("Admin login required.")
-        if adminCheck(dbpath) > 0:
+        print("Admin login required")
+        if adminCheck(dbpath) == True:
             adminMenu(dbpath)
+        else:
+            print('Admin check failed. Exiting program')
+            quit()
     elif choice == "4":
         print("Exiting program")
         quit()
@@ -43,23 +46,23 @@ def adminMenu(dbpath):
     choice = input("Select an option: ").strip()
     if choice == "1":
         addMovie(dbpath)
-        openMainMenu(dbpath)
+        adminMenu(dbpath)
     elif choice == "2":
         addShowtime(dbpath)
-        openMainMenu(dbpath)
+        adminMenu(dbpath)
     elif choice == "3":
         setTicketPrices(dbpath)
-        openMainMenu(dbpath)
+        adminMenu(dbpath)
     elif choice == "4":
         choice = input('Choose which to view:\n1. View data from one table\n2. View all table data\n')
         if choice == '1':
             viewTable(dbpath)
         elif choice == '2':
             viewAll(dbpath)
-        openMainMenu(dbpath)
+        adminMenu(dbpath)
     elif choice == "5":
         addAdminUser(dbpath)
-        openMainMenu(dbpath)
+        adminMenu(dbpath)
     elif choice == "6":
         openMainMenu(dbpath)
     else:
