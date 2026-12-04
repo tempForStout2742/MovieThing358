@@ -45,7 +45,7 @@ def setTicketPrices(dbPath):
         while True:
             print("\n===== SET TICKET PRICES =====")
             print("1. Display All Ticket Types")
-            print("2. Change a Ticket Price")
+            print("2. Change a Ticket Type Price")
             print("3. Add a New Ticket Type")
             print("4. Rename a Ticket Type")
             print("5. Exit")

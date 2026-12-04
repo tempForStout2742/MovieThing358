@@ -17,7 +17,7 @@ def openMainMenu(dbpath):
         buytickets(dbpath)
         return
     elif choice == "2":
-        viewAll(dbpath)
+        viewMyTickets(dbpath)
         return
     elif choice == "3":
         print("Admin options:")
@@ -48,8 +48,7 @@ def openMainMenu(dbpath):
             print('Function not added yet')
             quit("Exiting")
         elif choice == "6":
-            print('Function not added yet')
-            quit("Exiting")
+            openMainMenu(dbpath)
     elif choice == "4":
         print("Exiting program")
         quit()

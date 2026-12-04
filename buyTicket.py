@@ -20,9 +20,18 @@ def buytickets(dbPath):
     print("Showtimes")
     for i, (showing_id, time, screen_name, seats) in enumerate(showings, start=1):
         print(f"{i}. {time} - {screen_name} (capacity: {seats} seats)")
-    showing_id = showings[int(input("Select a showtime: ")) - 1][0]
+    selected_showing = showings[int(input("Select a showtime: ")) - 1]
+    showing_id = selected_showing[0]
+    seats = selected_showing[3]
 
-    quantity = int(input("How many tickets? "))
+    while True:
+        try:
+            quantity = int(input("How many tickets? "))
+            if 0 < quantity < seats:
+                break
+            print(f"Enter a number of tickets between 1 and {seats - 1}.")
+        except ValueError:
+            print("Enter a valid integer.")
 
     cur.execute("SELECT typeID, typeName, price FROM ticketypes")
     ticket_types = cur.fetchall()
@@ -37,7 +46,7 @@ def buytickets(dbPath):
     if row is None:
         cur.execute("INSERT INTO users (username, password) VALUES (?, ?)", (username, ""))
         user_id = cur.lastrowid
-        print("User {username} not found, created new user with username {username}.")
+        print(f"User {username} not found, created new user with username {username}.")
     else:
         user_id = row[0]
 

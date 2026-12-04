@@ -1,4 +1,5 @@
 import sqlite3
+from tkinter.font import names
 
 def viewAll(dbPath):
     con = sqlite3.connect(dbPath)
@@ -48,29 +49,31 @@ def viewTable(dbPath):
         print(row)
     return
 def viewMyTickets(dbPath):
-    username = input("Enter your username: ").strip()
     con = sqlite3.connect(dbPath)
     cur = con.cursor()
-    cur.execute("SELECT userID FROM users WHERE username = ?", (username,))
-    row = cur.fetchone()
-    if row is None:
-        print(f"User {username} not found.")
-        return
+    while True:
+        username = input("Enter your username: ").strip()
+        cur.execute("SELECT userID FROM users WHERE username = ?", (username,))
+        row = cur.fetchone()
+        if row is None:
+            print(f"User {username} not found. Try again or type exit to quit.")
+            if username.lower() == "exit":
+                return
+        else:
+            break
     user_id = row[0]
     cur.execute("""
-        SELECT tickets.ticketID, movies.title, showings.time, ticketypes.typeName, tickets.quantity, tickets.cost
+        SELECT tickets.ticketID, movies.title, showings.time, ticketypes.typeName, tickets.quantity, tickets.cost, screens.name
         FROM tickets
         JOIN showings ON tickets.showingID = showings.showingID
+        JOIN screens ON showings.screenID = screens.screenID
         JOIN movies ON showings.movieID = movies.movieID
         JOIN ticketypes ON tickets.typeID = ticketypes.typeID
         WHERE tickets.userID = ?
     """, (user_id,))
     tickets = cur.fetchall()
-    if not tickets:
-        print(f"No tickets found for user {username}.")
-    else:
-        print(f"Tickets for user {username}:")
-        for ticket in tickets:
-            print(ticket)
+    print(f"Tickets for user {username}:")
+    # print("Ticket ID | Movie Title | Showtime | Ticket Type | Quantity | Cost")
+    for ticket in tickets:
+        print(f"Order ID: {ticket[0]} | {ticket[4]} tickets for \"{ticket[1]}\" at {ticket[2]}, screen {ticket[6]} | Ticket Type: {ticket[3]} | Quantity: {ticket[4]} | Cost: ${ticket[5]:.2f}")
     return
-viewTable("theaterMgmt.db")
