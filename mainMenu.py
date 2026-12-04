@@ -15,10 +15,10 @@ def openMainMenu(dbpath):
 
     if choice == "1":
         buytickets(dbpath)
-        return
+        openMainMenu(dbpath)
     elif choice == "2":
         viewMyTickets(dbpath)
-        return
+        openMainMenu(dbpath)
     elif choice == "3":
         print("Admin options:")
         print("1. Add movie")
@@ -30,29 +30,33 @@ def openMainMenu(dbpath):
         choice = input("Select an option: ").strip()
         if choice == "1":
             print('Function not added yet')
-            quit("Exiting")
+            openMainMenu(dbpath)
         elif choice == "2":
             addShowtime(dbpath)
-            return
+            openMainMenu(dbpath)
         elif choice == "3":
-            print('Function will be added soon')
-            quit("Exiting")
+            setTicketPrices(dbpath)
+            openMainMenu(dbpath)
         elif choice == "4":
             choice = input('Choose which to view:\n1. View data from one table\n2. View all table data\n')
             if choice == '1':
                 viewTable(dbpath)
             elif choice == '2':
                 viewAll(dbpath)
-            return
+            openMainMenu(dbpath)
         elif choice == "5":
             print('Function not added yet')
-            quit("Exiting")
+            openMainMenu(dbpath)
         elif choice == "6":
+            openMainMenu(dbpath)
+        else:
+            print("Invalid option.")
             openMainMenu(dbpath)
     elif choice == "4":
         print("Exiting program")
         quit()
     else:
         print("Invalid option.")
+        openMainMenu(dbpath)
 
 openMainMenu(dbPath)

@@ -48,7 +48,7 @@ def setTicketPrices(dbPath):
             print("2. Change a Ticket Type Price")
             print("3. Add a New Ticket Type")
             print("4. Rename a Ticket Type")
-            print("5. Exit")
+            print("5. Back to Main Menu")
             choice = input("\nSelect an option: ").strip()
 
             if choice == "1":
