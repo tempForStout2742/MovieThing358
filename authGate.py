@@ -41,6 +41,6 @@ def adminCheck(dbPath):
         if tries < 3:
             print(f"Invalid credentials or user is not admin. {3-tries} attempts remaining")
 
-    print("Too many failed attempts. Exiting program")
+    print("Too many failed attempts")
     con.close()
-    quit()
+    return False
