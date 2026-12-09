@@ -2,31 +2,40 @@ import sqlite3
 
 
 def setTicketPrices(dbPath):
-    """Menu to view, add, and edit rows in the ticketypes table."""
-    connection = sqlite3.connect(dbPath)
-    cur = connection.cursor()
-
+    try:
+        """Menu to view, add, and edit rows in the ticketypes table."""
+        connection = sqlite3.connect(dbPath)
+        cur = connection.cursor()
+    except:
+        print('Something went wrong (likely invalid input). Restarting program.')
+        return
     def showTypes():
-        cur.execute("SELECT typeID, typeName, price FROM ticketypes ORDER BY typeID;")
-        rows = cur.fetchall()
-        print("\n===== CURRENT TICKET TYPES =====")
-        if not rows:
-            print("No ticket types yet.")
-        for typeID, typeName, price in rows:
-            print(f"{typeID}. {typeName}: ${price}")
-        return rows
-
+        try:
+            cur.execute("SELECT typeID, typeName, price FROM ticketypes ORDER BY typeID;")
+            rows = cur.fetchall()
+            print("\n===== CURRENT TICKET TYPES =====")
+            if not rows:
+                print("No ticket types yet.")
+            for typeID, typeName, price in rows:
+                print(f"{typeID}. {typeName}: ${price}")
+            return rows
+        except:
+            print('Something went wrong (likely invalid input). Restarting program.')
+            return
     def askPrice(prompt):
-        while True:
-            try:
-                price = float(input(prompt))
-                if price < 0:
-                    print("Price cannot be negative. Try again.")
-                    continue
-                return int(price) if price == int(price) else price
-            except ValueError:
-                print("Invalid input. Please enter a valid number.")
-
+        try:
+            while True:
+                try:
+                    price = float(input(prompt))
+                    if price < 0:
+                        print("Price cannot be negative. Try again.")
+                        continue
+                    return int(price) if price == int(price) else price
+                except ValueError:
+                    print("Invalid input. Please enter a valid number.")
+        except:
+            print('Something went wrong (likely invalid input). Restarting program.')
+            return
     def askTypeID():
         rows = showTypes()
         validIDs = [row[0] for row in rows]
@@ -40,7 +49,6 @@ def setTicketPrices(dbPath):
                 print("No ticket type with that number.")
             except ValueError:
                 print("Invalid input. Please enter a number.")
-
     try:
         while True:
             print("\n===== SET TICKET PRICES =====")
