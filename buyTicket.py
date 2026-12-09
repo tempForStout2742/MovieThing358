@@ -6,11 +6,11 @@ def buytickets(dbPath):
     try:
         con = sqlite3.connect(dbPath)
         cur = con.cursor()
-        cur.execute("SELECT movieID, title FROM movies")
+        cur.execute("SELECT movieID, title, runtime FROM movies")
         movies = cur.fetchall()
         print("Available movies")
-        for i, (movie_id, title) in enumerate(movies, start=1):
-            print(f"{i}. {title}")
+        for i, (movie_id, title, runtime) in enumerate(movies, start=1):
+            print(f"{i}. {title}\n   Runtime: {runtime} minutes")
         movie_id = movies[int(input("Select a movie: ")) - 1][0]
 
         cur.execute("""
@@ -38,7 +38,7 @@ def buytickets(dbPath):
         while True:
             try:
                 quantity = int(input("How many tickets? "))
-                if quantity >0 and quantity > seats:
+                if quantity >0 and quantity < seats:
                     break
                 print(f"Enter a number of tickets between 1 and {seats - 1}.")
             except ValueError:
