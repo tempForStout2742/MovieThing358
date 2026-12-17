@@ -53,19 +53,32 @@ def buytickets(dbPath):
 
         hasAcc = input("Do you already have an account? (y/n): ").strip().lower()
         if hasAcc == 'y':
-            user_id = normalAuth(dbPath)
+            uID = normalAuth(dbPath)
+            print("Authenticated") #For debugging
         else:
-            user_id = addNormalUser(dbPath)
-        if user_id is not False:
+            uID = addNormalUser(dbPath)
+            print('Not authenticated') #For debugging
+        if uID > -1:
+            print(uID)
             cur.execute(
-                "INSERT INTO tickets (showingID, userID, typeID, quantity) VALUES (?, ?, ?, ?)",
-                (showing_id, user_id, type_id, quantity),
+                "INSERT INTO tickets (showingID, userID, quantity, typeID) VALUES (?, ?, ?, ?)",
+                (showing_id, uID, quantity, type_id)
             )
             print(f"Tickets booked successfully")
             con.commit()
         else:
             print("Login failed. No ticket booked")
     except:
-        print('Something went wrong (likely invalid input). Restarting program.')
+        print(Exception)
         return
-    
+# def debug():
+#     import sqlite3
+#     con = sqlite3.connect('theaterMgmt.db')
+#     cur = con.cursor()
+#     print('doin')
+#     cur.execute(
+#                 "INSERT INTO tickets (showingID, userID, quantity, typeID) VALUES (?, ?, ?, ?)",
+#                 (2, 2, 1, 2)
+#     )
+#     print('dun')
+#debug()

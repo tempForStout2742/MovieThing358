@@ -20,7 +20,7 @@ def normalAuth(dbPath):
 
         print("Too many failed attempts.")
         con.close()
-        return False
+        return -1
     except:
         print('Something went wrong (likely invalid input). Restarting program.')
         return
